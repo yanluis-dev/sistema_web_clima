@@ -62,47 +62,24 @@ function App() {
   }, [isApiConfigured]);
 
   const getBackgroundGradient = () => {
-    if (!weather) return 'from-blue-600 to-purple-700';
-    
-    const condition = weather.weather[0].main.toLowerCase();
-    const hour = new Date().getHours();
-    const isNight = hour < 6 || hour > 18;
-    
-    if (isNight) {
-      return 'from-indigo-900 via-purple-900 to-pink-800';
-    }
-    
-    switch (condition) {
-      case 'clear':
-        return 'from-blue-400 via-blue-500 to-blue-600';
-      case 'clouds':
-        return 'from-gray-500 via-gray-600 to-gray-700';
-      case 'rain':
-        return 'from-gray-600 via-blue-700 to-indigo-800';
-      case 'snow':
-        return 'from-gray-300 via-blue-400 to-indigo-500';
-      case 'thunderstorm':
-        return 'from-gray-800 via-purple-900 to-indigo-900';
-      default:
-        return 'from-blue-600 to-purple-700';
-    }
+    return 'from-blue-500 to-blue-700';
   };
 
   if (!isApiConfigured) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center p-4">
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-8 max-w-md w-full text-center">
-          <AlertCircle className="h-12 w-12 text-yellow-300 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-white mb-4">API Key Required</h1>
-          <p className="text-white/80 mb-6">
+      <div className="min-h-screen bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center p-4">
+        <div className="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full text-center">
+          <AlertCircle className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+          <h1 className="text-2xl font-bold text-gray-800 mb-4">API Key Required</h1>
+          <p className="text-gray-700 mb-6">
             To use this weather app, you need to:
           </p>
-          <ol className="text-left text-white/70 text-sm space-y-2 mb-6">
-            <li>1. Sign up for a free account at <a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer" className="text-blue-300 hover:underline">OpenWeatherMap</a></li>
+          <ol className="text-left text-gray-600 text-sm space-y-2 mb-6">
+            <li>1. Sign up for a free account at <a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">OpenWeatherMap</a></li>
             <li>2. Get your API key</li>
             <li>3. Replace 'YOUR_OPENWEATHERMAP_API_KEY' in src/utils/weatherApi.ts</li>
           </ol>
-          <p className="text-white/60 text-sm">
+          <p className="text-gray-500 text-sm">
             The free tier includes 60 calls/minute and 1,000,000 calls/month.
           </p>
         </div>
@@ -134,10 +111,10 @@ function App() {
 
           {/* Error State */}
           {error && (
-            <div className="bg-red-500/10 backdrop-blur-md rounded-xl border border-red-500/20 p-4 mb-8">
+            <div className="bg-red-50 rounded-xl border border-red-200 p-4 mb-8">
               <div className="flex items-center space-x-2">
-                <AlertCircle className="h-5 w-5 text-red-400" />
-                <p className="text-red-200">{error}</p>
+                <AlertCircle className="h-5 w-5 text-red-600" />
+                <p className="text-red-700">{error}</p>
               </div>
             </div>
           )}

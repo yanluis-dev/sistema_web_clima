@@ -15,9 +15,9 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ size = 'md', text }) =>
 
   return (
     <div className="flex flex-col items-center justify-center space-y-2">
-      <Loader2 className={`${sizeClasses[size]} animate-spin text-white/80`} />
+      <Loader2 className={`${sizeClasses[size]} animate-spin text-blue-600`} />
       {text && (
-        <p className="text-white/70 text-sm font-medium">{text}</p>
+        <p className="text-gray-700 text-sm font-medium">{text}</p>
       )}
     </div>
   );

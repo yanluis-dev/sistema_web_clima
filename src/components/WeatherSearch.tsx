@@ -69,9 +69,9 @@ const WeatherSearch: React.FC<WeatherSearchProps> = ({
         <div className="relative flex-1">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             {isSearching ? (
-              <Loader2 className="h-4 w-4 animate-spin text-gray-400" />
+              <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
             ) : (
-              <Search className="h-4 w-4 text-gray-400" />
+              <Search className="h-4 w-4 text-blue-600" />
             )}
           </div>
           <input
@@ -80,16 +80,16 @@ const WeatherSearch: React.FC<WeatherSearchProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => cities.length > 0 && setShowSuggestions(true)}
             placeholder="Search for a city..."
-            className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 
-                     text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 
+            className="w-full pl-10 pr-4 py-3 rounded-xl bg-white shadow-md border border-gray-200 
+                     text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 
                      focus:border-transparent transition-all duration-200"
           />
         </div>
         <button
           onClick={onCurrentLocation}
           disabled={isLoading}
-          className="px-4 py-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 
-                   text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/30 
+          className="px-4 py-3 rounded-xl bg-white shadow-md border border-gray-200 
+                   text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 
                    disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200
                    flex items-center space-x-2"
         >
@@ -99,22 +99,22 @@ const WeatherSearch: React.FC<WeatherSearchProps> = ({
       </div>
 
       {showSuggestions && cities.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white/10 backdrop-blur-md rounded-xl 
-                      border border-white/20 overflow-hidden z-50">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white shadow-xl rounded-xl 
+                      border border-gray-200 overflow-hidden z-50">
           {cities.map((city, index) => (
             <button
               key={index}
               onClick={() => handleCitySelect(city)}
-              className="w-full px-4 py-3 text-left text-white hover:bg-white/10 
-                       transition-colors duration-150 border-b border-white/10 last:border-b-0
+              className="w-full px-4 py-3 text-left text-gray-800 hover:bg-blue-50 
+                       transition-colors duration-150 border-b border-gray-200 last:border-b-0
                        flex items-center space-x-3"
             >
-              <MapPin className="h-4 w-4 text-white/60 flex-shrink-0" />
+              <MapPin className="h-4 w-4 text-blue-600 flex-shrink-0" />
               <div>
                 <div className="font-medium">
                   {city.name}{city.state && `, ${city.state}`}
                 </div>
-                <div className="text-sm text-white/60">{city.country}</div>
+                <div className="text-sm text-gray-600">{city.country}</div>
               </div>
             </button>
           ))}
